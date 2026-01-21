@@ -102,7 +102,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                   Switch(
                     value: _switchValue,
-                    activeThumbColor: Colors.black, // Color when the switch is ON
+                    activeThumbColor:
+                        Colors.black, // Color when the switch is ON
                     activeTrackColor: Colors
                         .lightGreenAccent, // Track color when the switch is ON
                     inactiveThumbColor:

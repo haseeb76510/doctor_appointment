@@ -94,7 +94,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (c) => const CategoryOfDoctor()));
+                                      builder: (c) =>
+                                          const CategoryOfDoctor()));
                             },
                             child: const Text("See All",
                                 style: TextStyle(color: Apptheme.primary)),
@@ -262,15 +263,15 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.calendar_month_rounded,
             label: "Book",
             color: Apptheme.primary,
-            onTap: () => Navigator.push(
-                context, MaterialPageRoute(builder: (c) => const CategoryOfDoctor())),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (c) => const CategoryOfDoctor())),
           ),
           _buildQuickItem(
             icon: Icons.schedule_rounded,
             label: "Schedule",
             color: Colors.orange, // Distinct color
-            onTap: () => Navigator.push(
-                context, MaterialPageRoute(builder: (c) => const ScheduleScreen())),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (c) => const ScheduleScreen())),
           ),
           _buildQuickItem(
             icon: Icons.chat_bubble_rounded,
@@ -360,7 +361,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 10),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20)),
@@ -436,8 +438,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.vertical(top: Radius.circular(20)),
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(20)),
                         image: DecorationImage(
                             image: NetworkImage(model.image),
                             fit: BoxFit.cover,
@@ -447,7 +449,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     top: 10,
                     right: 10,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.8),
                         borderRadius: BorderRadius.circular(10),

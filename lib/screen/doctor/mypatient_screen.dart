@@ -131,7 +131,8 @@ class _MYPATIENTState extends State<MYPATIENT> {
                                   return ListView.builder(
                                     itemCount: obj.list.length,
                                     shrinkWrap: true,
-                                    physics: const NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, index) {
                                       return Container(
                                         height: height * 0.1,

@@ -13,7 +13,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class LoginController extends GetxController {
   static LoginController get to => Get.find();
   String errorMessage = "";

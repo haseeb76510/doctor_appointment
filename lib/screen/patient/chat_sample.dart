@@ -40,8 +40,8 @@ class ChatSample extends StatelessWidget {
             child: ClipPath(
               clipper: LowerNipMessageClipper(MessageType.send),
               child: Container(
-                padding:
-                    const EdgeInsets.only(left: 20, top: 10, bottom: 25, right: 20),
+                padding: const EdgeInsets.only(
+                    left: 20, top: 10, bottom: 25, right: 20),
                 decoration: const BoxDecoration(
                   color: Color(0xFF7165D6),
                 ),
