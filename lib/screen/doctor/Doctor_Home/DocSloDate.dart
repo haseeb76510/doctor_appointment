@@ -17,9 +17,9 @@ class DocSloDate extends StatefulWidget {
   final DoctorModel model;
 
   const DocSloDate({
-    Key? key,
+    super.key,
     required this.model,
-  }) : super(key: key);
+  });
 
   @override
   State<DocSloDate> createState() => _DocSloDateState();
@@ -76,7 +76,7 @@ class _DocSloDateState extends State<DocSloDate> {
                   height: height * 0.02,
                 ),
                 Padding(
-                  padding: EdgeInsets.only(left: 15),
+                  padding: const EdgeInsets.only(left: 15),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
@@ -164,7 +164,7 @@ class _DocSloDateState extends State<DocSloDate> {
                                     return Text('Error: /${snapshot.error}');
                                   }
 
-                                  return snapshot.data!.docs.length == 0 &&
+                                  return snapshot.data!.docs.isEmpty &&
                                           snapshot.data!.docs.isEmpty
                                       ? Center(
                                           child: CustomWidget.largeText(

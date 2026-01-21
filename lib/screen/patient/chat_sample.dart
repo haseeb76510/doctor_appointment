@@ -15,11 +15,11 @@ class ChatSample extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(right: 80),
+          padding: const EdgeInsets.only(right: 80),
           child: ClipPath(
             clipper: UpperNipMessageClipper(MessageType.receive),
             child: Container(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
                 color: Color(0xFFE1E1E2),
               ),
@@ -36,12 +36,12 @@ class ChatSample extends StatelessWidget {
         Container(
           alignment: Alignment.centerRight,
           child: Padding(
-            padding: EdgeInsets.only(left: 80, top: 20),
+            padding: const EdgeInsets.only(left: 80, top: 20),
             child: ClipPath(
               clipper: LowerNipMessageClipper(MessageType.send),
               child: Container(
                 padding:
-                    EdgeInsets.only(left: 20, top: 10, bottom: 25, right: 20),
+                    const EdgeInsets.only(left: 20, top: 10, bottom: 25, right: 20),
                 decoration: const BoxDecoration(
                   color: Color(0xFF7165D6),
                 ),

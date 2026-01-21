@@ -217,7 +217,7 @@ class StaticData {
 
       await launch(url);
     } catch (e) {
-      print("errorr${e}");
+      print("errorr$e");
     }
   }
 
@@ -227,7 +227,7 @@ class StaticData {
 
       await launch(url);
     } catch (e) {
-      print("errorr${e}");
+      print("errorr$e");
     }
   }
 

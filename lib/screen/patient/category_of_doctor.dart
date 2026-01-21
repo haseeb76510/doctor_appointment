@@ -1,8 +1,9 @@
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/patient/doctor_screen.dart';
 import 'package:flutter/material.dart';
 
 class CategoryOfDoctor extends StatefulWidget {
-  CategoryOfDoctor({super.key});
+  const CategoryOfDoctor({super.key});
 
   @override
   State<CategoryOfDoctor> createState() => _CategoryOfDoctorState();
@@ -102,7 +103,7 @@ class _CategoryOfDoctorState extends State<CategoryOfDoctor> {
                         height: height * 0.05,
                         width: width * 0.4,
                         decoration: BoxDecoration(
-                          color: const Color(0xff0EBE7F),
+                          color: Apptheme.primary.withOpacity(0.5),
                           borderRadius: BorderRadius.circular(width * 0.02),
                           boxShadow: [
                             BoxShadow(

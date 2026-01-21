@@ -1,6 +1,7 @@
 import 'package:doc_bookr/controller/Doctor/Doctor_Home_Controller.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
-
+import 'package:doc_bookr/screen/chatbot/chatbot_screen.dart'; // Import
 
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,14 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
     width = MediaQuery.of(context).size.width;
     return GetBuilder<DoctorHomeController>(builder: (obj) {
       return Scaffold(
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            // Navigate to Chatbot
+            Get.to(() => ChatbotScreen());
+          },
+          backgroundColor: Apptheme.primary,
+          child: const Icon(Icons.support_agent_rounded, size: 28),
+        ),
         body: SingleChildScrollView(
           child: Container(
             height: height,
@@ -49,7 +58,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
                         height: height * 0.25,
                         width: width,
                         decoration: BoxDecoration(
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             borderRadius: BorderRadius.only(
                                 bottomLeft: Radius.circular(width * 0.05),
                                 bottomRight: Radius.circular(width * 0.05))),
@@ -226,7 +235,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
                 ),
                 obj.qury == ""
                     ? Expanded(
-                        child: obj.list.length == 0
+                        child: obj.list.isEmpty
                             ? SizedBox(
                                 height: height * 0.4,
                                 child: Center(
@@ -240,12 +249,12 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
                                         childAspectRatio: 1.2),
                                 itemCount: obj.list.length,
                                 shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
+                                physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (context, index) {
                                   return InkWell(
                                     onTap: () {},
                                     child: Container(
-                                      margin: EdgeInsets.all(8),
+                                      margin: const EdgeInsets.all(8),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10),
                                       decoration: BoxDecoration(
@@ -290,7 +299,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen> {
                               ),
                       )
                     : Expanded(
-                        child: obj.fuilterlist.length == 0
+                        child: obj.fuilterlist.isEmpty
                             ? SizedBox(
                                 height: height * 0.4,
                                 child: Center(

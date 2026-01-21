@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'package:doc_bookr/controller/Admin/Admin_Total_Pati_Controller.dart';
 import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/model/Patient/Patient_Model.dart';
 
 import 'package:doc_bookr/screen/patient/patient_edit_profile_.dart';
@@ -28,6 +29,7 @@ class _TotalPatientState extends State<TotalPatient> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -141,12 +143,12 @@ class _TotalPatientState extends State<TotalPatient> {
                         }
 
                         PatientModel? patient;
-                        if (snapshot.data!.docs.length != 0) {
+                        if (snapshot.data!.docs.isNotEmpty) {
                           print(
                               'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                         }
 
-                        return snapshot.data!.docs.length == 0 &&
+                        return snapshot.data!.docs.isEmpty &&
                                 snapshot.data!.docs.isEmpty
                             ? Center(
                                 child:
@@ -245,8 +247,7 @@ class _TotalPatientState extends State<TotalPatient> {
                                                       height: height * 0.066,
                                                       width: width * 0.35,
                                                       decoration: BoxDecoration(
-                                                        color: const Color(
-                                                            0xff0EBE7F),
+                                                        color: Apptheme.primary,
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(
@@ -291,8 +292,7 @@ class _TotalPatientState extends State<TotalPatient> {
                                                       height: height * 0.066,
                                                       width: width * 0.35,
                                                       decoration: BoxDecoration(
-                                                        color: const Color(
-                                                            0xff0EBE7F),
+                                                        color: Apptheme.primary,
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(
@@ -403,7 +403,7 @@ class _TotalPatientState extends State<TotalPatient> {
                                                     height: height * 0.066,
                                                     width: width * 0.35,
                                                     decoration: BoxDecoration(
-                                                      color: Color(0xff0EBE7F),
+                                                      color: Apptheme.primary,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               width * 0.02),
@@ -445,7 +445,7 @@ class _TotalPatientState extends State<TotalPatient> {
                                                     height: height * 0.066,
                                                     width: width * 0.35,
                                                     decoration: BoxDecoration(
-                                                      color: Color(0xff0EBE7F),
+                                                      color: Apptheme.primary,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               width * 0.02),

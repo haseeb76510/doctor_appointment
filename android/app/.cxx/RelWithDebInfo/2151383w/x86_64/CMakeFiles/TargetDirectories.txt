@@ -1,0 +1,2 @@
+D:/Doctor patient Appointment/Online-Doctor-Appointment-Application/android/app/.cxx/RelWithDebInfo/2151383w/x86_64/CMakeFiles/edit_cache.dir
+D:/Doctor patient Appointment/Online-Doctor-Appointment-Application/android/app/.cxx/RelWithDebInfo/2151383w/x86_64/CMakeFiles/rebuild_cache.dir

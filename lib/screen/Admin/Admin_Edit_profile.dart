@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:doc_bookr/controller/Admin/Admin_edit_profile_controller.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -130,7 +131,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                                           backgroundColor: Colors.grey[300],
                                           child: Icon(
                                             Icons.add_a_photo,
-                                            color: Color(0xff0EBE7F),
+                                            color: Apptheme.primary,
                                             size: width * 0.05,
                                           ),
                                         ),
@@ -146,7 +147,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                                           backgroundColor: Colors.grey.shade300,
                                           child: Icon(
                                             Icons.photo,
-                                            color: Color(0xff0EBE7F),
+                                            color: Apptheme.primary,
                                             size: width * 0.05,
                                           ),
                                         ),
@@ -162,7 +163,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                               );
                             },
                             child: const CircleAvatar(
-                              backgroundColor: Color(0xff0EBE7F),
+                              backgroundColor: Apptheme.primary,
                               child: Icon(
                                 Icons.photo_camera,
                                 color: Colors.white,
@@ -193,7 +194,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                           end: Alignment.bottomRight,
                           colors: [
                             Color(0xff0EBE4f),
-                            Color(0xff0EBE7F),
+                            Apptheme.primary,
                             Color(0xffffffff),
                           ],
                         ),
@@ -259,7 +260,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                       obscureText: obj.passToggle ? true : false,
                       controller: obj.password,
                       decoration: InputDecoration(
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                         label: const Text("Enter Password"),
                         prefixIcon: const Icon(Icons.lock),
                         suffixIcon: InkWell(
@@ -305,7 +306,7 @@ class _AdminEditProfileState extends State<AdminEditProfile> {
                       height: height * 0.07,
                       width: width * 0.93,
                       decoration: BoxDecoration(
-                          color: Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                           borderRadius: BorderRadius.circular(width * 0.03)),
                       child: Center(
                         child: Text(

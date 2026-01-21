@@ -1,4 +1,5 @@
 import 'package:doc_bookr/screen/doctor/Doctor_Home/dcotor_home_navbar.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/doctor/doctor_edit_profile.dart';
 
 import 'package:doc_bookr/screen/doctor/mypatient_screen.dart';
@@ -50,7 +51,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                       child: InkWell(
                         onTap: () {},
                         child: const CircleAvatar(
-                          backgroundColor: Color(0xff0EBE7F),
+                          backgroundColor: Apptheme.primary,
                           child: Icon(
                             Icons.photo_camera,
                             color: Colors.white,
@@ -80,8 +81,8 @@ class _DoctorProfileState extends State<DoctorProfile> {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        Color(0xff0EBE4f),
-                        Color(0xff0EBE7F),
+                        Color(0xff0ed790),
+                        Apptheme.primary,
                         Color(0xffffffff),
                       ],
                     ),
@@ -150,13 +151,13 @@ class _DoctorProfileState extends State<DoctorProfile> {
                 },
                 leading: Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.green[200],
+                  decoration: const BoxDecoration(
+                    color: Apptheme.primaryLight,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.person,
-                    color: Colors.green,
+                    color: Apptheme.primary,
                     size: width * 0.05,
                   ),
                 ),
@@ -357,6 +358,9 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   Icons.arrow_forward_ios_rounded,
                   size: width * 0.05,
                 ),
+              ),
+              SizedBox(
+                height: height * 0.2,
               ),
             ],
           ),

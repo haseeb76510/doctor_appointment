@@ -10,15 +10,16 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:doc_bookr/controller/Patient/Patient_Profile_Controller.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 
 class PatientEditProfile extends StatefulWidget {
   final PatientModel? patientModel;
   const PatientEditProfile({
-    Key? key,
+    super.key,
     this.patientModel,
-  }) : super(key: key);
+  });
 
   @override
   State<PatientEditProfile> createState() => _PatientEditProfileState();
@@ -146,7 +147,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                                           backgroundColor: Colors.grey[300],
                                           child: Icon(
                                             Icons.add_a_photo,
-                                            color: Color(0xff0EBE7F),
+                                            color: Apptheme.primary,
                                             size: width * 0.05,
                                           ),
                                         ),
@@ -162,7 +163,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                                           backgroundColor: Colors.grey.shade300,
                                           child: Icon(
                                             Icons.photo,
-                                            color: Color(0xff0EBE7F),
+                                            color: Apptheme.primary,
                                             size: width * 0.05,
                                           ),
                                         ),
@@ -178,7 +179,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                               );
                             },
                             child: const CircleAvatar(
-                              backgroundColor: Color(0xff0EBE7F),
+                              backgroundColor: Apptheme.primary,
                               child: Icon(
                                 Icons.photo_camera,
                                 color: Colors.white,
@@ -209,7 +210,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                           end: Alignment.bottomRight,
                           colors: [
                             Color(0xff0EBE4f),
-                            Color(0xff0EBE7F),
+                            Apptheme.primary,
                             Color(0xffffffff),
                           ],
                         ),
@@ -275,7 +276,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                       obscureText: obj.passToggle ? true : false,
                       controller: obj.password,
                       decoration: InputDecoration(
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                         label: const Text("Enter Password"),
                         prefixIcon: const Icon(Icons.lock),
                         suffixIcon: InkWell(
@@ -323,7 +324,7 @@ class _PatientEditProfileState extends State<PatientEditProfile> {
                       height: height * 0.07,
                       width: width * 0.93,
                       decoration: BoxDecoration(
-                          color: Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                           borderRadius: BorderRadius.circular(width * 0.03)),
                       child: Center(
                         child: Text(

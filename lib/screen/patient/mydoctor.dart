@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:doc_bookr/controller/Patient/Patient_Home_Controller.dart';
 import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/model/Doctor/Doctor_Model.dart';
 
 import 'package:doc_bookr/screen/patient/appointment_screen.dart';
@@ -26,6 +27,7 @@ class _MyDoctorState extends State<MyDoctor> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -85,7 +87,7 @@ class _MyDoctorState extends State<MyDoctor> {
                       SizedBox(
                         width: width * 0.03,
                       ),
-                      Icon(Icons.search),
+                      const Icon(Icons.search),
                       SizedBox(
                         width: width * 0.03,
                       ),
@@ -126,12 +128,12 @@ class _MyDoctorState extends State<MyDoctor> {
                         }
 
                         DoctorModel? doctor;
-                        if (snapshot.data!.docs.length != 0) {
+                        if (snapshot.data!.docs.isNotEmpty) {
                           print(
                               'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                         }
 
-                        return snapshot.data!.docs.length == 0 &&
+                        return snapshot.data!.docs.isEmpty &&
                                 snapshot.data!.docs.isEmpty
                             ? Center(
                                 child:
@@ -141,8 +143,7 @@ class _MyDoctorState extends State<MyDoctor> {
                                 itemCount: snapshot.data!.docs.length,
                                 itemBuilder: (context, index) {
                                   doctor = DoctorModel.fromMap(
-                                      snapshot.data!.docs[index].data()
-                                          as Map<String, dynamic>);
+                                      snapshot.data!.docs[index].data());
                                   if (obj.search.text.isNotEmpty) {
                                     if (doctor!.name
                                         .toString()
@@ -270,8 +271,7 @@ class _MyDoctorState extends State<MyDoctor> {
                                                       height: height * 0.066,
                                                       width: width * 0.35,
                                                       decoration: BoxDecoration(
-                                                        color: const Color(
-                                                            0xff0EBE7F),
+                                                        color: Apptheme.primary,
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(
@@ -403,10 +403,10 @@ class _MyDoctorState extends State<MyDoctor> {
                                                       itemSize: 15,
                                                       unratedColor: Colors.grey,
                                                       itemBuilder:
-                                                          (context, _) => Icon(
+                                                          (context, _) =>
+                                                              const Icon(
                                                         Icons.star,
-                                                        color:
-                                                            Color(0xff0EBE7F),
+                                                        color: Apptheme.primary,
                                                       ),
                                                       onRatingUpdate:
                                                           (double value) {},
@@ -437,7 +437,7 @@ class _MyDoctorState extends State<MyDoctor> {
                                                     height: height * 0.066,
                                                     width: width * 0.35,
                                                     decoration: BoxDecoration(
-                                                      color: Color(0xff0EBE7F),
+                                                      color: Apptheme.primary,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               width * 0.02),

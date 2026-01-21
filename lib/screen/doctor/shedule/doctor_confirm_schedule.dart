@@ -1,6 +1,7 @@
 import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
 import 'package:doc_bookr/model/Appointment_Model.dart';
 import 'package:doc_bookr/screen/doctor/Doctor_Home/doctor_add_report.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/material.dart';
@@ -41,12 +42,11 @@ class _DoctorConfirmScheduleState extends State<DoctorConfirmSchedule> {
               }
 
               AppointmentModel? model;
-              if (snapshot.data!.docs.length != 0) {
+              if (snapshot.data!.docs.isNotEmpty) {
                 print(
                     'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
               }
-              return snapshot.data!.docs.length == 0 &&
-                      snapshot.data!.docs.isEmpty
+              return snapshot.data!.docs.isEmpty && snapshot.data!.docs.isEmpty
                   ? Center(
                       child: CustomWidget.largeText('Data not found !'),
                     )
@@ -71,202 +71,198 @@ class _DoctorConfirmScheduleState extends State<DoctorConfirmSchedule> {
                                 ),
                               ],
                             ),
-                            child: SizedBox(
-                              height: height * 0.25,
-                              child: Column(
-                                children: [
-                                  ListTile(
-                                    title: Text(
-                                      model!.patientname,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: width * 0.04),
-                                    ),
-                                    subtitle: Text(model!.phonenumber),
-                                    trailing: CircleAvatar(
-                                      radius: width * 0.04,
-                                      backgroundImage:
-                                          NetworkImage(model!.imagepati),
-                                    ),
+                            child: Column(
+                              children: [
+                                ListTile(
+                                  title: Text(
+                                    model!.patientname,
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: width * 0.04),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Divider(
-                                      thickness: width * 0.002,
-                                      height: height * 0.01,
-                                    ),
+                                  subtitle: Text(model!.phonenumber),
+                                  trailing: CircleAvatar(
+                                    radius: width * 0.04,
+                                    backgroundImage:
+                                        NetworkImage(model!.imagepati),
                                   ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceAround,
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
-                                        children: [
-                                          const Icon(
-                                            Icons.calendar_month,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Divider(
+                                    thickness: width * 0.002,
+                                    height: height * 0.01,
+                                  ),
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        const Icon(
+                                          Icons.calendar_month,
+                                          color: Colors.black54,
+                                        ),
+                                        SizedBox(
+                                          width: width * 0.03,
+                                        ),
+                                        Text(
+                                          StaticData
+                                              .formatMicrosecondsSinceEpoch(
+                                                  model!.createdtime),
+                                          style: TextStyle(
+                                              color: Colors.black54,
+                                              fontSize: width * 0.03),
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        Icon(
+                                          Icons.access_time_filled,
+                                          color: Colors.black54,
+                                          size: width * 0.03,
+                                        ),
+                                        SizedBox(
+                                          width: width * 0.02,
+                                        ),
+                                        Text(
+                                          model!.time,
+                                          style: TextStyle(
+                                            fontSize: width * 0.02,
                                             color: Colors.black54,
                                           ),
-                                          SizedBox(
-                                            width: width * 0.03,
-                                          ),
-                                          Text(
-                                            StaticData
-                                                .formatMicrosecondsSinceEpoch(
-                                                    model!.createdtime),
-                                            style: TextStyle(
-                                                color: Colors.black54,
-                                                fontSize: width * 0.03),
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
-                                        children: [
-                                          Icon(
-                                            Icons.access_time_filled,
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(5),
+                                          decoration: const BoxDecoration(
+                                              color: Apptheme.primary,
+                                              shape: BoxShape.circle),
+                                        ),
+                                        SizedBox(
+                                          width: width * 0.02,
+                                        ),
+                                        Text(
+                                          "Confirmed",
+                                          style: TextStyle(
+                                            fontSize: width * 0.04,
                                             color: Colors.black54,
-                                            size: width * 0.03,
                                           ),
-                                          SizedBox(
-                                            width: width * 0.02,
-                                          ),
-                                          Text(
-                                            model!.time,
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: height * 0.02,
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    InkWell(
+                                      onTap: () {
+                                        model = AppointmentModel.fromMap(
+                                            snapshot.data!.docs[index].data());
+                                        StaticData.firebase
+                                            .collection("appointment")
+                                            .doc(model!.id)
+                                            .update({"status": 0});
+                                        StaticData.getpatienttokken(
+                                                model!.patientid)
+                                            .then((value) {
+                                          StaticData.sendNotifcation(
+                                              "Appointment cencal",
+                                              "${model!.doctername} Cencal Your Appointment at ${model!.time}",
+                                              value);
+                                        });
+                                        StaticData.firebase
+                                            .collection("slots")
+                                            .doc(model!.doctorid)
+                                            .collection("slots")
+                                            .doc(model!.slotsid)
+                                            .update({"isAvailable": true});
+                                      },
+                                      child: Container(
+                                        height: height * 0.06,
+                                        width: width * 0.35,
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFF4F6FA),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            "Cancel",
                                             style: TextStyle(
-                                              fontSize: width * 0.02,
-                                              color: Colors.black54,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: height * 0.03,
+                                              color: Colors.black,
                                             ),
                                           ),
-                                        ],
+                                        ),
                                       ),
-                                      Row(
-                                        children: [
-                                          Container(
-                                            padding: const EdgeInsets.all(5),
-                                            decoration: const BoxDecoration(
-                                                color: Color(0xff0EBE7F),
-                                                shape: BoxShape.circle),
-                                          ),
-                                          SizedBox(
-                                            width: width * 0.02,
-                                          ),
-                                          Text(
-                                            "Confirmed",
-                                            style: TextStyle(
-                                              fontSize: width * 0.04,
-                                              color: Colors.black54,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: height * 0.02,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
+                                    ),
+                                    if (model!.receiptimage == null)
                                       InkWell(
                                         onTap: () {
                                           model = AppointmentModel.fromMap(
                                               snapshot.data!.docs[index]
                                                   .data());
-                                          StaticData.firebase
-                                              .collection("appointment")
-                                              .doc(model!.id)
-                                              .update({"status": 0});
-                                          StaticData.getpatienttokken(
-                                                  model!.patientid)
-                                              .then((value) {
-                                            StaticData.sendNotifcation(
-                                                "Appointment cencal",
-                                                "${model!.doctername} Cencal Your Appointment at ${model!.time}",
-                                                value);
-                                          });
-                                          StaticData.firebase
-                                              .collection("slots")
-                                              .doc(model!.doctorid)
-                                              .collection("slots")
-                                              .doc(model!.slotsid)
-                                              .update({"isAvailable": true});
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    DoctorAddReportScreen(
+                                                  model: model,
+                                                ),
+                                              ));
+
+                                          // StaticData.firebase
+                                          //     .collection("appointment")
+                                          //     .doc(model!.id)
+                                          //     .update({"status": 3});
+                                          // StaticData.getpatienttokken(
+                                          //         model!.patientid)
+                                          //     .then((value) {
+                                          //   StaticData.sendNotifcation(
+                                          //       "Appointment",
+                                          //       "${model!.doctername} Complete Your Appointment at ${model!.time}",
+                                          //       value);
+                                          // });
                                         },
                                         child: Container(
                                           height: height * 0.06,
                                           width: width * 0.35,
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFF4F6FA),
+                                            color: Apptheme.primary,
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                           ),
                                           child: Center(
                                             child: Text(
-                                              "Cancel",
+                                              "Upload File",
                                               style: TextStyle(
                                                 fontWeight: FontWeight.w500,
-                                                fontSize: height * 0.03,
-                                                color: Colors.black,
+                                                fontSize: width * 0.04,
+                                                color: Colors.white,
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                      if (model!.receiptimage == null)
-                                        InkWell(
-                                          onTap: () {
-                                            model = AppointmentModel.fromMap(
-                                                snapshot.data!.docs[index]
-                                                    .data());
-                                            Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      DoctorAddReportScreen(
-                                                    model: model,
-                                                  ),
-                                                ));
-
-                                            // StaticData.firebase
-                                            //     .collection("appointment")
-                                            //     .doc(model!.id)
-                                            //     .update({"status": 3});
-                                            // StaticData.getpatienttokken(
-                                            //         model!.patientid)
-                                            //     .then((value) {
-                                            //   StaticData.sendNotifcation(
-                                            //       "Appointment",
-                                            //       "${model!.doctername} Complete Your Appointment at ${model!.time}",
-                                            //       value);
-                                            // });
-                                          },
-                                          child: Container(
-                                            height: height * 0.06,
-                                            width: width * 0.35,
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xff0EBE7F),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                "Upload File",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: width * 0.04,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                         );

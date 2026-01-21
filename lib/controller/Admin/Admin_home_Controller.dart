@@ -60,14 +60,14 @@ class AdminHomeController extends GetxController {
         return value;
       });
       int totalslot = 0;
-      snapshot.docs.forEach((element) {
+      for (var element in snapshot.docs) {
         DoctorSlot model = DoctorSlot.fromMap(element.data());
         if (model.isAvailable == true) {
           totalslot = totalslot + 1;
           print(" slot $totalslot");
           update();
         }
-      });
+      }
 
       return totalslot;
     } catch (e) {

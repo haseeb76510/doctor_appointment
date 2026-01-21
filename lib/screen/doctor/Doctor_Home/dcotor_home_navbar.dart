@@ -1,6 +1,7 @@
 import 'package:doc_bookr/screen/doctor/Doctor_Home/DocSloDate.dart';
 import 'package:doc_bookr/screen/doctor/Doctor_Home/doctor_home.dart';
 import 'package:doc_bookr/screen/doctor/Doctor_Home/doctor_message.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/doctor/shedule/doctor_schedule.dart';
 import 'package:doc_bookr/screen/doctor/Doctor_Home/doctor_profile.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
@@ -9,7 +10,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class DoctorHomeNavbar extends StatefulWidget {
-  const DoctorHomeNavbar({Key? key}) : super(key: key);
+  const DoctorHomeNavbar({super.key});
 
   @override
   State<DoctorHomeNavbar> createState() => _DoctorHomeNavbarState();
@@ -40,7 +41,7 @@ class _DoctorHomeNavbarState extends State<DoctorHomeNavbar> {
           child: BottomNavigationBar(
             backgroundColor: Colors.white,
             type: BottomNavigationBarType.fixed,
-            selectedItemColor: Color(0xff0EBE7F),
+            selectedItemColor: Apptheme.primary,
             unselectedItemColor: Colors.black26,
             selectedLabelStyle:
                 TextStyle(fontWeight: FontWeight.bold, fontSize: width * 0.03),

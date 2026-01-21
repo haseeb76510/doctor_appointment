@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:doc_bookr/controller/Doctor/Doctor_Schedule_Controller.dart';
 import 'package:doc_bookr/model/Appointment_Model.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -104,7 +106,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                                     backgroundColor: Colors.grey[300],
                                     child: Icon(
                                       Icons.add_a_photo,
-                                      color: const Color(0xff0EBE7F),
+                                      color: Apptheme.primary,
                                       size: width * 0.05,
                                     ),
                                   ),
@@ -120,7 +122,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                                     backgroundColor: Colors.grey.shade300,
                                     child: Icon(
                                       Icons.photo,
-                                      color: const Color(0xff0EBE7F),
+                                      color: Apptheme.primary,
                                       size: width * 0.05,
                                     ),
                                   ),
@@ -139,7 +141,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                         height: height * 0.07,
                         width: width * 0.6,
                         decoration: BoxDecoration(
-                            color: Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             borderRadius: BorderRadius.circular(width * 0.03)),
                         child: Center(
                           child: Text(
@@ -164,8 +166,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                       width: width * 0.6,
                       decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: FileImage(File(obj.hpickedFile!.path)))
-                              ),
+                              image: FileImage(File(obj.hpickedFile!.path)))),
                     ),
                     SizedBox(
                       height: height * 0.01,
@@ -190,7 +191,7 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                         height: height * 0.07,
                         width: width * 0.6,
                         decoration: BoxDecoration(
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             borderRadius: BorderRadius.circular(width * 0.03)),
                         child: Center(
                           child: Text(
@@ -205,8 +206,6 @@ class _DoctorAddReportScreenState extends State<DoctorAddReportScreen> {
                     )
                   ],
                 ),
-        
-        
         );
       }),
     );

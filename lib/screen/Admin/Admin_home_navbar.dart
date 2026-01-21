@@ -1,4 +1,5 @@
 import 'package:doc_bookr/screen/Admin/Admin_Add_doc_pati.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/Admin/Admin_Profile.dart';
 import 'package:doc_bookr/screen/Admin/Admin_Total_doctor.dart';
 import 'package:doc_bookr/screen/Admin/Admin_total_patient.dart';
@@ -7,7 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AdminHomeNavbarScreen extends StatefulWidget {
-  const AdminHomeNavbarScreen({Key? key}) : super(key: key);
+  const AdminHomeNavbarScreen({super.key});
 
   @override
   State<AdminHomeNavbarScreen> createState() => _AdminHomeNavbarScreenState();
@@ -31,12 +32,12 @@ class _AdminHomeNavbarScreenState extends State<AdminHomeNavbarScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         body: _screen[_selectedIndex],
-        bottomNavigationBar: Container(
+        bottomNavigationBar: SizedBox(
           height: 70,
           child: BottomNavigationBar(
             backgroundColor: Colors.white,
             type: BottomNavigationBarType.fixed,
-            selectedItemColor: const Color(0xff0EBE7F),
+            selectedItemColor: Apptheme.primary,
             unselectedItemColor: Colors.black26,
             selectedLabelStyle:
                 TextStyle(fontWeight: FontWeight.bold, fontSize: width * 0.04),
@@ -46,7 +47,7 @@ class _AdminHomeNavbarScreenState extends State<AdminHomeNavbarScreen> {
                 _selectedIndex = index;
               });
             },
-            items: [
+            items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.home_filled),
                 label: "Home",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -17,7 +18,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     width = MediaQuery.of(context).size.width;
     return SafeArea(
       child: Scaffold(
-        body: Container(
+        body: SizedBox(
           height: height,
           width: width,
           child: Column(
@@ -67,7 +68,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                   Switch(
                     value: _switchValue,
-                    activeColor: Colors.green, // Color when the switch is ON
+                    activeThumbColor:
+                        Apptheme.primary, // Color when the switch is ON
                     activeTrackColor: Colors
                         .lightGreenAccent, // Track color when the switch is ON
                     inactiveThumbColor:
@@ -100,7 +102,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                   Switch(
                     value: _switchValue,
-                    activeColor: Colors.black, // Color when the switch is ON
+                    activeThumbColor: Colors.black, // Color when the switch is ON
                     activeTrackColor: Colors
                         .lightGreenAccent, // Track color when the switch is ON
                     inactiveThumbColor:
@@ -133,7 +135,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                   Switch(
                     value: _switchValue,
-                    activeColor: Colors.green, // Color when the switch is ON
+                    activeThumbColor:
+                        Apptheme.primary, // Color when the switch is ON
                     activeTrackColor: Colors
                         .lightGreenAccent, // Track color when the switch is ON
                     inactiveThumbColor:
@@ -166,7 +169,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                   Switch(
                     value: _switchValue,
-                    activeColor: Colors.green, // Color when the switch is ON
+                    activeThumbColor:
+                        Apptheme.primary, // Color when the switch is ON
                     activeTrackColor: Colors
                         .lightGreenAccent, // Track color when the switch is ON
                     inactiveThumbColor:

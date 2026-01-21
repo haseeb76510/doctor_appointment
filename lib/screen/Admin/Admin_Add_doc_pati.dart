@@ -74,7 +74,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                             border: Border.all(
                                 width: width * 0.005,
                                 color: obj.index == 0
-                                    ? const Color(0xff0EBE7F)
+                                    ? Apptheme.primary
                                     : Colors.grey)),
                         child: Column(
                           children: [
@@ -98,7 +98,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                             border: Border.all(
                                 width: width * 0.005,
                                 color: obj.index == 1
-                                    ? const Color(0xff0EBE7F)
+                                    ? Apptheme.primary
                                     : Colors.grey)),
                         child: Column(
                           children: [
@@ -300,7 +300,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                         obj.dropdownupdate(value!);
                       },
                       underline: Container(),
-                      icon: Icon(Icons.arrow_drop_down),
+                      icon: const Icon(Icons.arrow_drop_down),
                       isExpanded: true,
                       elevation: 2,
                       style: TextStyle(
@@ -417,7 +417,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                                 obj.startTime != null
                                     ? obj.startTime.toString()
                                     : "Start Time",
-                                style: TextStyle(color: Colors.white),
+                                style: const TextStyle(color: Colors.white),
                               ),
                             ),
                           ),
@@ -437,8 +437,8 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                             );
 
                             if (selectedTime != null) {
-                              obj.endTime =
-                                  "${roundToNearestHalfHour(selectedTime).format(context)}";
+                              obj.endTime = roundToNearestHalfHour(selectedTime)
+                                  .format(context);
                               // obj.endTime =
                               //     " ${selectedTime.format(context)}";
                               obj.update();
@@ -454,7 +454,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                                 obj.endTime != null
                                     ? obj.endTime.toString()
                                     : "End Time",
-                                style: TextStyle(color: Colors.white),
+                                style: const TextStyle(color: Colors.white),
                               ),
                             ),
                           ),
@@ -480,11 +480,12 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                       padding: const EdgeInsets.all(8.0),
                       child: GridView.builder(
                         itemCount: obj.time.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 18.0,
-                            mainAxisSpacing: 18.0,
-                            childAspectRatio: 3),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 18.0,
+                                mainAxisSpacing: 18.0,
+                                childAspectRatio: 3),
                         itemBuilder: (context, i) {
                           return InkWell(
                             onTap: () {
@@ -530,7 +531,7 @@ class _AdminAddDocPatiState extends State<AdminAddDocPati> {
                     width: width * 0.9,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(width * 0.02),
-                      color: Color(0xff0EBE7F),
+                      color: Apptheme.primary.withOpacity(0.4),
                     ),
                     child: Center(
                       child: Text(

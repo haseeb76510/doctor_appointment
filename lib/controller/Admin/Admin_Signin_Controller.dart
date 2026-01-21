@@ -53,7 +53,7 @@ class AdminLoginController extends GetxController {
           Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => AdminHomeNavbarScreen(),
+                builder: (context) => const AdminHomeNavbarScreen(),
               ));
           SharedPreferences prefs = await SharedPreferences.getInstance();
           StaticData.cleardata(context).then((value) {

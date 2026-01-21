@@ -109,7 +109,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                           return Text('Error: /${snapshot.error}');
                         }
                         Message? message;
-                        if (snapshot.data!.docs.length != 0) {
+                        if (snapshot.data!.docs.isNotEmpty) {
                           message =
                               Message.fromJson(snapshot.data!.docs[0].data());
                         }
@@ -121,11 +121,11 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                 message1.fromId != StaticData.patientmodel!.id)
                             .toList();
 
-                        if (snapshot.data!.docs.length != 0) {
+                        if (snapshot.data!.docs.isNotEmpty) {
                           print(
                               'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                         }
-                        return snapshot.data!.docs.length == 0 &&
+                        return snapshot.data!.docs.isEmpty &&
                                 snapshot.data!.docs.isEmpty &&
                                 message == null
                             ? Padding(
@@ -201,7 +201,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                   leading: CircleAvatar(
                                     radius: 30,
                                     backgroundImage: NetworkImage(
-                                        "${obj.doctorlist[index].image}"),
+                                        obj.doctorlist[index].image),
                                   ),
                                   title: Row(
                                     mainAxisAlignment:
@@ -250,7 +250,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                           ),
                                         ),
                                       ),
-                                      if (unread.length != 0)
+                                      if (unread.isNotEmpty)
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(right: 25),

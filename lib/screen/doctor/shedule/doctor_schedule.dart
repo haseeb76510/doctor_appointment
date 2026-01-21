@@ -2,6 +2,7 @@ import 'package:doc_bookr/screen/doctor/shedule/doctor_cancel_schedule.dart';
 import 'package:doc_bookr/screen/doctor/shedule/doctor_complete_schedule.dart';
 import 'package:doc_bookr/screen/doctor/shedule/doctor_confirm_schedule.dart';
 import 'package:doc_bookr/screen/doctor/shedule/doctor_upcoming_schedule.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:flutter/material.dart';
 
 class DoctorScheduleScreen extends StatefulWidget {
@@ -111,7 +112,7 @@ class _DoctorScheduleScreenState extends State<DoctorScheduleScreen> {
                         width: width * 0.2,
                         decoration: BoxDecoration(
                           color: _buttonIndex == 0
-                              ? Color(0xff0EBE7F)
+                              ? Apptheme.primary
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -140,7 +141,7 @@ class _DoctorScheduleScreenState extends State<DoctorScheduleScreen> {
                         width: width * 0.2,
                         decoration: BoxDecoration(
                           color: _buttonIndex == 2
-                              ? Color(0xff0EBE7F)
+                              ? Apptheme.primary
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -169,7 +170,7 @@ class _DoctorScheduleScreenState extends State<DoctorScheduleScreen> {
                         width: width * 0.2,
                         decoration: BoxDecoration(
                           color: _buttonIndex == 3
-                              ? const Color(0xff0EBE7F)
+                              ? Apptheme.primary
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),

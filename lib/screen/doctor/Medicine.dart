@@ -41,7 +41,7 @@
 //               //         height: height * 0.35,
 //               //         width: width,
 //               //         decoration: BoxDecoration(
-//               //             color: Color(0xff0EBE7F),
+//               //             color: Apptheme.primary,
 //               //             borderRadius: BorderRadius.only(
 //               //                 bottomLeft: Radius.circular(width * 0.05),
 //               //                 bottomRight: Radius.circular(width * 0.05))),
@@ -59,7 +59,7 @@
 //               //         height: height * 0.25,
 //               //         width: width,
 //               //         decoration: BoxDecoration(
-//               //             color: Color(0xff0EBE7F),
+//               //             color: Apptheme.primary,
 //               //             borderRadius: BorderRadius.only(
 //               //                 bottomLeft: Radius.circular(width * 0.05),
 //               //                 bottomRight: Radius.circular(width * 0.05))),
@@ -555,7 +555,7 @@
 //                     border:
 //                         Border.all(width: width * 0.004, color: Colors.white),
 //                     borderRadius: BorderRadius.circular(width * 0.02),
-//                     color: const Color(0xff0EBE7F),
+//                     color: Apptheme.primary,
 //                   ),
 //                   child: Center(
 //                     child: Text(
@@ -578,7 +578,6 @@
 //     });
 //   }
 // }
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class Medicineadd extends StatefulWidget {
@@ -599,7 +598,7 @@ class _MedicineaddState extends State<Medicineadd> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Pill Reminder'),
+        title: const Text('Pill Reminder'),
       ),
       body: ListView.builder(
         itemCount: pills.length,
@@ -613,14 +612,14 @@ class _MedicineaddState extends State<Medicineadd> {
                 context: context,
                 builder: (BuildContext context) {
                   return AlertDialog(
-                    title: Text('Pill Details'),
+                    title: const Text('Pill Details'),
                     content: Text('Details for ${pills[index]}'),
                     actions: [
                       TextButton(
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
-                        child: Text('Close'),
+                        child: const Text('Close'),
                       ),
                     ],
                   );
@@ -634,7 +633,7 @@ class _MedicineaddState extends State<Medicineadd> {
         onPressed: () {
           // Navigate to screen to add a new pill reminder
         },
-        child: Icon(Icons.add),
+        child: const Icon(Icons.add),
       ),
     );
   }

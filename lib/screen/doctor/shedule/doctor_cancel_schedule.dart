@@ -42,11 +42,11 @@ class _DoctorCanceledScheduleState extends State<DoctorCanceledSchedule> {
                 }
 
                 AppointmentModel? model;
-                if (snapshot.data!.docs.length != 0) {
+                if (snapshot.data!.docs.isNotEmpty) {
                   print(
                       'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                 }
-                return snapshot.data!.docs.length == 0 &&
+                return snapshot.data!.docs.isEmpty &&
                         snapshot.data!.docs.isEmpty
                     ? Center(
                         child: CustomWidget.largeText('Data not found !'),
@@ -59,7 +59,6 @@ class _DoctorCanceledScheduleState extends State<DoctorCanceledSchedule> {
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Container(
-                              height: height * 0.2,
                               width: width * 0.9,
                               padding:
                                   EdgeInsets.symmetric(vertical: height * 0.01),

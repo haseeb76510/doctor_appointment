@@ -1,8 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first, must_be_immutable
 
 import 'package:custom_clippers/custom_clippers.dart';
-import 'package:doc_bookr/controller/Chat_Controller.dart';
+import 'package:doc_bookr/controller/chat_controller.dart';
 import 'package:doc_bookr/model/message.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/doctor/message/m_date_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,11 +11,11 @@ import 'package:flutter/services.dart';
 
 class MessageCard extends StatefulWidget {
   const MessageCard({
-    Key? key,
+    super.key,
     required this.message,
     required this.chatID,
     required this.current,
-  }) : super(key: key);
+  });
 
   final Message message;
   final String chatID;
@@ -79,7 +80,7 @@ class _MessageCardState extends State<MessageCard> {
             padding:
                 const EdgeInsets.only(left: 20, top: 10, bottom: 25, right: 20),
             decoration: const BoxDecoration(
-              color: Color(0xff0EBE7F),
+              color: Apptheme.primary,
             ),
             child: Text(
               widget.message.msg!,
@@ -178,11 +179,11 @@ class OptionItem extends StatelessWidget {
   final VoidCallback onTap;
 
   OptionItem({
-    Key? key,
+    super.key,
     required this.icon,
     required this.name,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   var height, width;
 

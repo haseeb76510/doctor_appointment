@@ -90,11 +90,11 @@ class _AddreportState extends State<Addreport> {
                     }
 
                     AppointmentModel? model;
-                    if (snapshot.data!.docs.length != 0) {
+                    if (snapshot.data!.docs.isNotEmpty) {
                       print(
                           'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                     }
-                    return snapshot.data!.docs.length == 0 &&
+                    return snapshot.data!.docs.isEmpty &&
                             snapshot.data!.docs.isEmpty
                         ? Center(
                             child: CustomWidget.largeText('Data not found !'),

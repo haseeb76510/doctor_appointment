@@ -26,7 +26,7 @@ class DoctorAddMedicine extends GetxController {
 
   addmedicine(context) {
     var firestore = FirebaseFirestore.instance;
-    var uuid = Uuid();
+    var uuid = const Uuid();
     String id = uuid.v4();
     DoctorAddMedicineModel model = DoctorAddMedicineModel(
       id: id,

@@ -1,5 +1,6 @@
 import 'package:doc_bookr/controller/Admin/Admin_Signin_Controller.dart';
 
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/Admin/Admin_Signup_Login/admin_signup.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,6 +21,7 @@ class _AdminSignInState extends State<AdminSignIn> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -30,14 +32,14 @@ class _AdminSignInState extends State<AdminSignIn> {
             child: Container(
               height: height,
               width: width,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 // gradient: LinearGradient(
                 //   begin: Alignment.topRight,
                 //   end: Alignment.bottomLeft,
                 //   colors: [
                 //     Color(0xff0EBE4f),
-                //     Color(0xff0EBE7F),
+                //     Apptheme.primary,
                 //     Color(0xffffffff),
                 //   ],
                 // ),
@@ -50,7 +52,7 @@ class _AdminSignInState extends State<AdminSignIn> {
                   Container(
                     height: height * 0.3,
                     width: width * 0.8,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                         image: DecorationImage(
                             image: AssetImage("images/play_store_512.png"))),
                   ),
@@ -66,12 +68,11 @@ class _AdminSignInState extends State<AdminSignIn> {
                         label: Text(
                           "Email Address",
                           style: TextStyle(
-                              color: const Color(0xff0EBE7F),
-                              fontSize: width * 0.035),
+                              color: Apptheme.primary, fontSize: width * 0.035),
                         ),
                         prefixIcon: Icon(
                           Icons.email,
-                          color: const Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                           size: width * 0.05,
                         ),
                       ),
@@ -91,12 +92,11 @@ class _AdminSignInState extends State<AdminSignIn> {
                         label: Text(
                           "Enter Password",
                           style: TextStyle(
-                              color: const Color(0xff0EBE7F),
-                              fontSize: width * 0.035),
+                              color: Apptheme.primary, fontSize: width * 0.035),
                         ),
                         prefixIcon: Icon(
                           Icons.lock,
-                          color: const Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                           size: width * 0.05,
                         ),
                         suffixIcon: InkWell(
@@ -111,11 +111,11 @@ class _AdminSignInState extends State<AdminSignIn> {
                           child: obj.passToggle
                               ? const Icon(
                                   CupertinoIcons.eye_slash_fill,
-                                  color: const Color(0xff0EBE7F),
+                                  color: Apptheme.primary,
                                 )
                               : const Icon(
                                   CupertinoIcons.eye_fill,
-                                  color: const Color(0xff0EBE7F),
+                                  color: Apptheme.primary,
                                 ),
                         ),
                       ),
@@ -151,7 +151,7 @@ class _AdminSignInState extends State<AdminSignIn> {
                         border: Border.all(
                             width: width * 0.004, color: Colors.white),
                         borderRadius: BorderRadius.circular(width * 0.02),
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                       ),
                       child: Center(
                         child: Text(
@@ -173,7 +173,7 @@ class _AdminSignInState extends State<AdminSignIn> {
                       Text(
                         "Don't have any account?",
                         style: TextStyle(
-                          color: const Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                           fontSize: width * 0.045,
                           fontWeight: FontWeight.w400,
                         ),
@@ -194,7 +194,7 @@ class _AdminSignInState extends State<AdminSignIn> {
                           style: TextStyle(
                             fontSize: width * 0.05,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                           ),
                         ),
                       ),

@@ -17,9 +17,9 @@ import 'package:doc_bookr/screen/static_data/staticdata.dart';
 class DoctorEditProfile extends StatefulWidget {
   final DoctorModel? doctorModel;
   const DoctorEditProfile({
-    Key? key,
+    super.key,
     this.doctorModel,
-  }) : super(key: key);
+  });
 
   @override
   State<DoctorEditProfile> createState() => _DoctorEditProfileState();
@@ -58,6 +58,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -163,7 +164,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                                         backgroundColor: Colors.grey[300],
                                         child: Icon(
                                           Icons.add_a_photo,
-                                          color: Color(0xff0EBE7F),
+                                          color: Apptheme.primary,
                                           size: width * 0.05,
                                         ),
                                       ),
@@ -179,7 +180,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                                         backgroundColor: Colors.grey.shade300,
                                         child: Icon(
                                           Icons.photo,
-                                          color: Color(0xff0EBE7F),
+                                          color: Apptheme.primary,
                                           size: width * 0.05,
                                         ),
                                       ),
@@ -195,7 +196,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                             );
                           },
                           child: const CircleAvatar(
-                            backgroundColor: Color(0xff0EBE7F),
+                            backgroundColor: Apptheme.primary,
                             child: Icon(
                               Icons.photo_camera,
                               color: Colors.white,
@@ -226,7 +227,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                         end: Alignment.bottomRight,
                         colors: [
                           Color(0xff0EBE4f),
-                          Color(0xff0EBE7F),
+                          Apptheme.primary,
                           Color(0xffffffff),
                         ],
                       ),
@@ -414,7 +415,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                       obj.dropdownupdate(value!);
                     },
                     underline: Container(),
-                    icon: Icon(Icons.arrow_drop_down),
+                    icon: const Icon(Icons.arrow_drop_down),
                     isExpanded: true,
                     elevation: 2,
                     style:
@@ -549,8 +550,8 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                             );
 
                             if (selectedTime != null) {
-                              obj.endTime =
-                                  "${roundToNearestHalfHour(selectedTime).format(context)}";
+                              obj.endTime = roundToNearestHalfHour(selectedTime)
+                                  .format(context);
                               // obj.endTime =
                               //     " ${selectedTime.format(context)}";
                               obj.update();
@@ -566,7 +567,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                                 obj.endTime != null
                                     ? obj.endTime.toString()
                                     : "End Time",
-                                style: TextStyle(color: Colors.white),
+                                style: const TextStyle(color: Colors.white),
                               ),
                             ),
                           ),
@@ -631,7 +632,7 @@ class _DoctorEditProfileState extends State<DoctorEditProfile> {
                     height: height * 0.07,
                     width: width * 0.92,
                     decoration: BoxDecoration(
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                         borderRadius: BorderRadius.circular(width * 0.03)),
                     child: Center(
                       child: Text(

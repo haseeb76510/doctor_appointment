@@ -44,10 +44,10 @@ class PatientHomeController extends GetxController {
     try {
       await StaticData.firebase.collection('doctor').get().then((value) {
         print("asdfgh${value.docs.length}");
-        value.docs.forEach((element) {
+        for (var element in value.docs) {
           DoctorModel doctorModel = DoctorModel.fromMap(element.data());
           list.add(doctorModel);
-        });
+        }
       });
 
       update();

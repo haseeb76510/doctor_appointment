@@ -218,7 +218,7 @@ class DoctorProfileController extends GetxController {
           initalizedata(StaticData.doctorModel!);
           Fluttertoast.showToast(
             msg: "Profile Update Sucessfully",
-            backgroundColor: Color(0xff0EBE7F),
+            backgroundColor: const Color(0xff0EBE7F),
             textColor: Colors.white,
             gravity: ToastGravity.CENTER,
             fontSize: 17,

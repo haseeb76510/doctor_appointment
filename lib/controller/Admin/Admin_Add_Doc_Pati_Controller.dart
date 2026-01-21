@@ -122,8 +122,8 @@ class AdminaddController extends GetxController {
           print('Task executed at ${DateTime.now()}');
           DocumentSnapshot snapshot =
               await firebase.collection("doctor").doc(id).get();
-          DoctorModel doctormodel = await DoctorModel.fromMap(
-              snapshot.data() as Map<String, dynamic>);
+          DoctorModel doctormodel =
+              DoctorModel.fromMap(snapshot.data() as Map<String, dynamic>);
           print("Executing daily task at 12:00 AM");
           List<DoctorSlot> slots1 = await create(
               doctormodel.starttime,
@@ -140,9 +140,9 @@ class AdminaddController extends GetxController {
               .doc(doctormodel.id)
               .collection("slots")
               .get();
-          subcollectionSnapshot.docs.forEach((doc) {
+          for (var doc in subcollectionSnapshot.docs) {
             doc.reference.delete();
-          });
+          }
           for (var e in slots1) {
             firebase
                 .collection("slots")
@@ -217,8 +217,7 @@ class AdminaddController extends GetxController {
         // StaticData.token,
         password: password.text,
         id: id,
-        image:
-            'https://firebasestorage.googleapis.com/v0/b/doctor-appointment-app-a9ca9.appspot.com/o/patient_logo1-removebg-preview.png?alt=media&token=ea96884a-5544-48d6-8d42-8e53affa042b',
+        image: 'https://cdn-icons-png.flaticon.com/512/194/194915.png',
         status: 'Offline',
         audiocallStatus: false,
         callStatus: false,

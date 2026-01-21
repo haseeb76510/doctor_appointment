@@ -13,6 +13,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
 class LoginController extends GetxController {
   static LoginController get to => Get.find();
   String errorMessage = "";
@@ -56,7 +57,7 @@ class LoginController extends GetxController {
           Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => DoctorHomeNavbar(),
+                builder: (context) => const DoctorHomeNavbar(),
               ));
           SharedPreferences prefs = await SharedPreferences.getInstance();
           StaticData.cleardata(context).then((value) {

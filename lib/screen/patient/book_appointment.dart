@@ -20,9 +20,9 @@ class Calender extends StatefulWidget {
   final DoctorModel model;
 
   const Calender({
-    Key? key,
+    super.key,
     required this.model,
-  }) : super(key: key);
+  });
 
   @override
   State<Calender> createState() => _CalenderState();
@@ -79,7 +79,7 @@ class _CalenderState extends State<Calender> {
                   height: height * 0.02,
                 ),
                 Padding(
-                  padding: EdgeInsets.only(left: 15),
+                  padding: const EdgeInsets.only(left: 15),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
@@ -167,7 +167,7 @@ class _CalenderState extends State<Calender> {
                                     return Text('Error: /${snapshot.error}');
                                   }
 
-                                  return snapshot.data!.docs.length == 0 &&
+                                  return snapshot.data!.docs.isEmpty &&
                                           snapshot.data!.docs.isEmpty
                                       ? Center(
                                           child: CustomWidget.largeText(
@@ -272,7 +272,7 @@ class _CalenderState extends State<Calender> {
 
                       Fluttertoast.showToast(
                         msg: "Appointment request send sucessfuly !",
-                        backgroundColor: const Color(0xff0EBE7F),
+                        backgroundColor: Apptheme.primary,
                         textColor: Colors.white,
                         gravity: ToastGravity.CENTER,
                         fontSize: 17,

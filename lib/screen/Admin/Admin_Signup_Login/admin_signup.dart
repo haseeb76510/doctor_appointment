@@ -2,6 +2,7 @@ import 'package:doc_bookr/controller/Admin/Admin_Signup_controller.dart';
 
 import 'package:doc_bookr/screen/Admin/Admin_Signup_Login/admin_signin.dart';
 
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
@@ -35,13 +36,13 @@ class _AdminSignupState extends State<AdminSignup> {
           child: Container(
             height: height,
             width: width,
-            decoration: BoxDecoration(color: Colors.white
+            decoration: const BoxDecoration(color: Colors.white
                 // gradient: LinearGradient(
                 //   begin: Alignment.topRight,
                 //   end: Alignment.bottomLeft,
                 //   colors: [
                 //     Color(0xff0EBE4f),
-                //     Color(0xff0EBE7F),
+                //     Apptheme.primary,
                 //     Color(0xffffffff),
                 //   ],
                 // ),
@@ -54,7 +55,7 @@ class _AdminSignupState extends State<AdminSignup> {
                 Container(
                   height: height * 0.3,
                   width: width * 0.8,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("images/play_store_512.png"))),
                 ),
@@ -75,12 +76,11 @@ class _AdminSignupState extends State<AdminSignup> {
                       label: Text(
                         " Name",
                         style: TextStyle(
-                            color: const Color(0xff0EBE7F),
-                            fontSize: width * 0.035),
+                            color: Apptheme.primary, fontSize: width * 0.035),
                       ),
                       prefixIcon: Icon(
                         Icons.person_outline,
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                         size: width * 0.05,
                       ),
                     ),
@@ -102,17 +102,15 @@ class _AdminSignupState extends State<AdminSignup> {
                     decoration: InputDecoration(
                       border: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: const Color(0xff0EBE7F),
-                              width: width * 0.01)),
+                              color: Apptheme.primary, width: width * 0.01)),
                       label: Text(
                         "Email Address",
                         style: TextStyle(
-                            color: const Color(0xff0EBE7F),
-                            fontSize: width * 0.035),
+                            color: Apptheme.primary, fontSize: width * 0.035),
                       ),
                       prefixIcon: Icon(
                         Icons.email,
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                         size: width * 0.05,
                       ),
                     ),
@@ -132,12 +130,11 @@ class _AdminSignupState extends State<AdminSignup> {
                       label: Text(
                         "Enter Password",
                         style: TextStyle(
-                            color: const Color(0xff0EBE7F),
-                            fontSize: width * 0.035),
+                            color: Apptheme.primary, fontSize: width * 0.035),
                       ),
                       prefixIcon: Icon(
                         Icons.lock,
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                         size: width * 0.05,
                       ),
                       suffixIcon: InkWell(
@@ -152,11 +149,11 @@ class _AdminSignupState extends State<AdminSignup> {
                         child: obj.passToggle
                             ? const Icon(
                                 CupertinoIcons.eye_slash_fill,
-                                color: const Color(0xff0EBE7F),
+                                color: Apptheme.primary,
                               )
                             : const Icon(
                                 CupertinoIcons.eye_fill,
-                                color: const Color(0xff0EBE7F),
+                                color: Apptheme.primary,
                               ),
                       ),
                     ),
@@ -192,7 +189,7 @@ class _AdminSignupState extends State<AdminSignup> {
                       border:
                           Border.all(width: width * 0.004, color: Colors.white),
                       borderRadius: BorderRadius.circular(width * 0.02),
-                      color: const Color(0xff0EBE7F),
+                      color: Apptheme.primary,
                     ),
                     child: Center(
                       child: Text(
@@ -216,7 +213,7 @@ class _AdminSignupState extends State<AdminSignup> {
                       style: TextStyle(
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xff0EBE7F),
+                        color: Apptheme.primary,
                       ),
                     ),
                     TextButton(
@@ -232,7 +229,7 @@ class _AdminSignupState extends State<AdminSignup> {
                         style: TextStyle(
                           fontSize: width * 0.04,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff0EBE7F),
+                          color: Apptheme.primary,
                         ),
                       ),
                     ),

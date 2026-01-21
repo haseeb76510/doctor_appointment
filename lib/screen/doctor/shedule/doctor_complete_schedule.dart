@@ -2,6 +2,7 @@ import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
 import 'package:doc_bookr/model/Appointment_Model.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/material.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 
 class DoctorCompleteSchedule extends StatefulWidget {
   const DoctorCompleteSchedule({super.key});
@@ -40,11 +41,10 @@ class _DoctorCompleteScheduleState extends State<DoctorCompleteSchedule> {
             }
 
             AppointmentModel? model;
-            if (snapshot.data!.docs.length != 0) {
+            if (snapshot.data!.docs.isNotEmpty) {
               print('snapshot.data!.docs.length/${snapshot.data!.docs.length}');
             }
-            return snapshot.data!.docs.length == 0 &&
-                    snapshot.data!.docs.isEmpty
+            return snapshot.data!.docs.isEmpty && snapshot.data!.docs.isEmpty
                 ? Center(
                     child: CustomWidget.largeText('Data not found !'),
                   )
@@ -59,7 +59,6 @@ class _DoctorCompleteScheduleState extends State<DoctorCompleteSchedule> {
                             height: height * 0.02,
                           ),
                           Container(
-                            height: height * 0.22,
                             width: width * 0.9,
                             decoration: BoxDecoration(
                               color: Colors.white,
@@ -146,7 +145,7 @@ class _DoctorCompleteScheduleState extends State<DoctorCompleteSchedule> {
                                         Container(
                                           padding: const EdgeInsets.all(5),
                                           decoration: const BoxDecoration(
-                                              color: Color(0xff0EBE7F),
+                                              color: Apptheme.primary,
                                               shape: BoxShape.circle),
                                         ),
                                         SizedBox(

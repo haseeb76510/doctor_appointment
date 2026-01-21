@@ -1,9 +1,10 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first, must_be_immutable
-import 'package:doc_bookr/controller/Chat_Controller.dart';
+import 'package:doc_bookr/controller/chat_controller.dart';
 import 'package:doc_bookr/model/Doctor/Doctor_Model.dart';
 import 'package:doc_bookr/model/Patient/Patient_Model.dart';
 import 'package:doc_bookr/screen/doctor/message/message_card.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,7 +22,7 @@ class ChatScreen extends StatefulWidget {
   PatientModel? pModel;
 
   ChatScreen({
-    Key? key,
+    super.key,
     required this.image,
     required this.name,
     required this.id,
@@ -31,7 +32,7 @@ class ChatScreen extends StatefulWidget {
     required this.currentname,
     required this.dmodel,
     required this.pModel,
-  }) : super(key: key);
+  });
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -92,7 +93,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: Colors.white,
                   ),
                 ),
-                backgroundColor: const Color(0xff0EBE7F),
+                backgroundColor: Apptheme.primary,
                 leadingWidth: 30,
                 title: Padding(
                   padding: const EdgeInsets.only(top: 8.0),
@@ -295,7 +296,7 @@ class _ChatScreenState extends State<ChatScreen> {
             height: height * 0.065,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xff0EBE7F),
+              color: Apptheme.primary,
             ),
             child: ClipOval(
               child: Material(

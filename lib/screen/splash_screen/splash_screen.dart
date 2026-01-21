@@ -1,18 +1,14 @@
 import 'dart:async';
-
 import 'package:doc_bookr/model/Doctor/Doctor_Model.dart';
-
 import 'package:doc_bookr/model/Patient/Patient_Model.dart';
-
 import 'package:doc_bookr/screen/onborading_screen/onborading_screen1.dart';
 import 'package:doc_bookr/screen/doctor/Doctor_Home/dcotor_home_navbar.dart';
-
 import 'package:doc_bookr/screen/patient/home/home_navbar_screen.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
-
 import 'package:flutter/material.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_animate/flutter_animate.dart'; // Modern animations
+import 'package:doc_bookr/screen/custom_widgets/animated_background.dart';
 
 class MyCustomSplashScreen extends StatefulWidget {
   const MyCustomSplashScreen({super.key});
@@ -21,305 +17,176 @@ class MyCustomSplashScreen extends StatefulWidget {
   _MyCustomSplashScreenState createState() => _MyCustomSplashScreenState();
 }
 
-class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
-    with TickerProviderStateMixin {
-  double _fontSize = 2;
-
-  double _textOpacity = 0.0;
-  double _containerOpacity = 0.0;
-
-  AnimationController? _controller;
-  Animation<double>? animation1;
-
-  late final AnimationController _scaleController = AnimationController(
-    duration: const Duration(seconds: 4),
-    vsync: this,
-  )..repeat(reverse: true);
-
-  late final Animation<double> _scaleAnimation = CurvedAnimation(
-    parent: _scaleController,
-    curve: Curves.fastOutSlowIn,
-  );
-
+class _MyCustomSplashScreenState extends State<MyCustomSplashScreen> {
   @override
   void initState() {
-    getDataFromSF();
-    _controller =
-        AnimationController(vsync: this, duration: const Duration(seconds: 3));
-
-    animation1 = Tween<double>(begin: 40, end: 20).animate(CurvedAnimation(
-        parent: _controller!, curve: Curves.fastLinearToSlowEaseIn))
-      ..addListener(() {
-        setState(() {
-          _textOpacity = 1.0;
-        });
-      });
-
-    _controller!.forward();
-
-    Timer(const Duration(seconds: 2), () {
-      setState(() {
-        _fontSize = 1.06;
-      });
-    });
-
-    Timer(const Duration(seconds: 2), () {
-      setState(() {
-        _containerOpacity = 1;
-      });
-    });
-
-    // Timer(const Duration(seconds: 4), () {
-    //   Navigator.pushReplacement(
-    //     context,
-    //     PageTransition(
-    //       const IntroScreen(),
-    //     ),
-    //   );
-    // });
-
     super.initState();
-   
-  
+    // Run data fetching concurrently with animation delay
+    _initializeApp();
   }
 
+  Future<void> _initializeApp() async {
+    // Ensure the splash is visible for at least 3 seconds for the animations to play fully
+    final minDelay = Future.delayed(const Duration(seconds: 3));
+    final dataFetch = getDataFromSF();
 
+    await Future.wait([minDelay, dataFetch]);
+  }
 
-  Future<bool?> getDataFromSF() async {
+  Future<void> getDataFromSF() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? v = prefs.getString("patient");
-    String? v1 = prefs.getString("doctor");
-    print("v:$v");
-    print("v1:$v1");
-    StaticData.patient = v ?? "";
-    StaticData.doctor = v1 ?? "";
-    if (v != null && v != "") {
-      try {
-        await fetchpatientByUUID(v, context);
-        return true;
-      } catch (e) {
-        print("error");
-      }
-    } else if (v1 != null && v1 != "") {
-      try {
-        await fetchdoctorByUUID(v1, context);
-        return true;
-      } catch (e) {
-        print("error");
-      }
-    } else {
-      Future.delayed(const Duration(milliseconds: 2000), () {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const IntroScreen(),
-          ),
-          (route) => true,
-        );
-      });
-      return false;
-    }
+    String? patientId = prefs.getString("patient");
+    String? doctorId = prefs.getString("doctor");
 
-    return null;
+    print("Checking Session - Patient: $patientId, Doctor: $doctorId");
+
+    StaticData.patient = patientId ?? "";
+    StaticData.doctor = doctorId ?? "";
+
+    if (patientId != null && patientId.isNotEmpty) {
+      await fetchpatientByUUID(patientId, context);
+    } else if (doctorId != null && doctorId.isNotEmpty) {
+      await fetchdoctorByUUID(doctorId, context);
+    } else {
+      _navigateTo(const IntroScreen());
+    }
   }
 
-  bool isLoggedIn = false;
-  Future<void> fetchdoctorByUUID(String uuid, context) async {
-    DoctorModel? users;
-    print("get data");
+  void _navigateTo(Widget page) {
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => page),
+      (route) => false,
+    );
+  }
+
+  Future<void> fetchdoctorByUUID(String uuid, BuildContext context) async {
     try {
       var snapshot =
           await StaticData.firebase.collection("doctor").doc(uuid).get();
       if (snapshot.exists) {
-        print("get data");
-        users = DoctorModel.fromMap(snapshot.data()!);
-        isLoggedIn = true;
-        StaticData.doctor = users.id;
-        StaticData.doctorModel = users;
-
-        StaticData.updatetokken(
-            StaticData.token, users.id.toString(), "doctor");
-        Future.delayed(const Duration(milliseconds: 1000), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const DoctorHomeNavbar(),
-            ),
-            (route) => true,
-          );
-        });
-
-        print("Current user: $users");
+        var user = DoctorModel.fromMap(snapshot.data()!);
+        StaticData.doctor = user.id;
+        StaticData.doctorModel = user;
+        StaticData.updatetokken(StaticData.token, user.id.toString(), "doctor");
+        _navigateTo(const DoctorHomeNavbar());
       } else {
-        print('Document with UUID $uuid does not exist.');
-        Future.delayed(const Duration(milliseconds: 1000), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const IntroScreen(),
-            ),
-            (route) => true,
-          );
-        });
+        _navigateTo(const IntroScreen());
       }
     } catch (e) {
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const IntroScreen(),
-          ),
-          (route) => true,
-        );
-      });
-
-      print('Error fetching user data: $e');
+      print('Error fetching doctor: $e');
+      _navigateTo(const IntroScreen());
     }
   }
 
-  Future<void> fetchpatientByUUID(String uuid, context) async {
-    PatientModel? users;
+  Future<void> fetchpatientByUUID(String uuid, BuildContext context) async {
     try {
       var snapshot =
           await StaticData.firebase.collection("patient").doc(uuid).get();
       if (snapshot.exists) {
-        users = PatientModel.fromMap(snapshot.data()!);
-        isLoggedIn = true;
-        StaticData.patient = users.id;
-        StaticData.patientmodel = users;
-
+        var user = PatientModel.fromMap(snapshot.data()!);
+        StaticData.patient = user.id;
+        StaticData.patientmodel = user;
         StaticData.updatetokken(
-            StaticData.token, users.id.toString(), "patient");
-        Future.delayed(const Duration(milliseconds: 2000), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const HomeNavbarScreen(),
-            ),
-            (route) => true,
-          );
-        });
-
-        print("Current user: $users");
+            StaticData.token, user.id.toString(), "patient");
+        _navigateTo(const HomeNavbarScreen());
       } else {
-        print('Document with UUID $uuid does not exist.');
-        Future.delayed(const Duration(milliseconds: 1000), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const IntroScreen(),
-            ),
-            (route) => true,
-          );
-        });
+        _navigateTo(const IntroScreen());
       }
     } catch (e) {
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const IntroScreen(),
-          ),
-          (route) => true,
-        );
-      });
-
-      print('Error fetching user data: $e');
+      print('Error fetching patient: $e');
+      _navigateTo(const IntroScreen());
     }
   }
 
   @override
-  void dispose() {
-    _controller!.dispose();
-    _scaleController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.of(context).size.width;
-    double height = MediaQuery.of(context).size.height;
-
+    // Beautiful animated gradient background
     return Scaffold(
-      backgroundColor: const Color(0xff0EBE7F),
-      body: Stack(
-        children: [
-          Column(
+      body: AnimatedGradientBackground(
+        child: SizedBox(
+          // Changed to SizedBox/Container to fill space
+          width: double.infinity,
+          height: double.infinity,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedContainer(
-                  duration: const Duration(milliseconds: 2000),
-                  curve: Curves.fastLinearToSlowEaseIn,
-                  height: height / _fontSize),
-              AnimatedOpacity(
-                  duration: const Duration(milliseconds: 1000),
-                  opacity: _textOpacity,
-                  child: const Text(
-                    "Time To Thrive",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold),
-                  )),
+              // Logo Container
+              Container(
+                height: 120,
+                width: 120,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.15),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 20,
+                      spreadRadius: 5,
+                    )
+                  ],
+                ),
+                child: const Icon(
+                  Icons
+                      .medical_services_rounded, // Placeholder icon or use text logic
+                  size: 60,
+                  color: Colors.white,
+                ),
+              )
+                  .animate()
+                  .scale(duration: 800.ms, curve: Curves.easeOutBack)
+                  .fadeIn(duration: 600.ms)
+                  .shimmer(
+                      delay: 1000.ms, duration: 1500.ms, color: Colors.white54),
+
+              const SizedBox(height: 40),
+
+              // Text Title
+              const Text(
+                "Time To Thrive",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.2,
+                  fontFamily: 'Roboto', // Or system default
+                  shadows: [
+                    Shadow(
+                      color: Colors.black26,
+                      offset: Offset(0, 4),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+              ).animate().fadeIn(delay: 500.ms, duration: 800.ms).moveY(
+                  begin: 20, end: 0, delay: 500.ms, curve: Curves.easeOut),
+
+              const SizedBox(height: 16),
+
+              // Subtitle or Tagline (Optional)
+              Text(
+                "Your Health, Our Priority",
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.9),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
+              ).animate().fadeIn(delay: 1000.ms, duration: 800.ms),
+
+              const SizedBox(height: 60),
+
+              // Loading Indicator
+              const CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                strokeWidth: 2,
+              ).animate().fadeIn(delay: 1500.ms),
             ],
           ),
-          Center(
-            child: ScaleTransition(
-              scale: _scaleAnimation,
-              child: AnimatedOpacity(
-                duration: const Duration(milliseconds: 2000),
-                curve: Curves.fastLinearToSlowEaseIn,
-                opacity: _containerOpacity,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 2000),
-                  curve: Curves.fastLinearToSlowEaseIn,
-                  height: height * 0.08,
-                  width: width * 0.4,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border:
-                        Border.all(color: Colors.white, width: width * 0.005),
-                    color: const Color(0xff0EBE7F),
-                    borderRadius: BorderRadius.circular(width * 0.03),
-                  ),
-                  child: Center(
-                    child: Text(
-                      "Time To Thrive",
-                      style: TextStyle(
-                          fontSize: width * 0.04,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
-}
-
-class PageTransition extends PageRouteBuilder {
-  final Widget page;
-
-  PageTransition(this.page)
-      : super(
-          pageBuilder: (context, animation, anotherAnimation) => page,
-          transitionDuration: const Duration(milliseconds: 2000),
-          transitionsBuilder: (context, animation, anotherAnimation, child) {
-            animation = CurvedAnimation(
-              curve: Curves.fastLinearToSlowEaseIn,
-              parent: animation,
-            );
-            return Align(
-              alignment: Alignment.bottomCenter,
-              child: SizeTransition(
-                sizeFactor: animation,
-                axisAlignment: 0,
-                child: page,
-              ),
-            );
-          },
-        );
 }

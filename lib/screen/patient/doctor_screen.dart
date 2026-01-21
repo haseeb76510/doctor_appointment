@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:doc_bookr/screen/custom_widgets/customwidgets.dart';
 import 'package:doc_bookr/model/Doctor/Doctor_Model.dart';
 
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/patient/appointment_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -119,12 +120,12 @@ class _DoctorlistState extends State<Doctorlist> {
                         }
 
                         DoctorModel? doctor;
-                        if (snapshot.data!.docs.length != 0) {
+                        if (snapshot.data!.docs.isNotEmpty) {
                           print(
                               'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                         }
 
-                        return snapshot.data!.docs.length == 0 &&
+                        return snapshot.data!.docs.isEmpty &&
                                 snapshot.data!.docs.isEmpty
                             ? Center(
                                 child:
@@ -134,14 +135,13 @@ class _DoctorlistState extends State<Doctorlist> {
                                 itemCount: snapshot.data!.docs.length,
                                 itemBuilder: (context, index) {
                                   doctor = DoctorModel.fromMap(
-                                      snapshot.data!.docs[index].data()
-                                          as Map<String, dynamic>);
+                                      snapshot.data!.docs[index].data());
                                   return Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Container(
                                       height: height * 0.25,
                                       width: width * 0.9,
-                                      padding: EdgeInsets.all(6),
+                                      padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius:
@@ -231,7 +231,8 @@ class _DoctorlistState extends State<Doctorlist> {
                                                     itemBuilder: (context, _) =>
                                                         Icon(
                                                       Icons.star,
-                                                      color: Color(0xff0EBE7F),
+                                                      color: Apptheme.primary
+                                                          .withOpacity(0.5),
                                                     ),
                                                     onRatingUpdate:
                                                         (double value) {},
@@ -262,8 +263,7 @@ class _DoctorlistState extends State<Doctorlist> {
                                                   height: height * 0.066,
                                                   width: width * 0.35,
                                                   decoration: BoxDecoration(
-                                                    color:
-                                                        const Color(0xff0EBE7F),
+                                                    color: Apptheme.primary,
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             width * 0.02),

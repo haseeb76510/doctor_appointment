@@ -61,7 +61,7 @@ class AdminTotalDocController extends GetxController {
     } catch (e) {
       // Error handling
       print('Error deleting document: $e');
-      throw e; // Throw the error for further handling
+      rethrow; // Throw the error for further handling
     }
   }
 }

@@ -8,6 +8,7 @@ import 'package:doc_bookr/model/Doctor/Doctor_Model.dart';
 import 'package:doc_bookr/model/Patient/Patient_Model.dart';
 
 import 'package:doc_bookr/screen/doctor/message/chatscreen.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/patient/book_appointment.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 
@@ -18,9 +19,9 @@ import 'package:get_time_ago/get_time_ago.dart';
 class AppointmentScreen extends StatefulWidget {
   final DoctorModel model;
   const AppointmentScreen({
-    Key? key,
+    super.key,
     required this.model,
-  }) : super(key: key);
+  });
   @override
   State<AppointmentScreen> createState() => _AppointmentScreenState();
 }
@@ -42,7 +43,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
               Container(
                 height: height * 0.3,
                 width: width,
-                color: const Color(0xff0EBE7F),
+                color: Apptheme.primary,
                 child: Column(
                   children: [
                     SizedBox(
@@ -165,7 +166,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                         child: Center(
                           child: Icon(
                             CupertinoIcons.chat_bubble_text_fill,
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             size: width * 0.06,
                           ),
                         ),
@@ -237,11 +238,11 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                               }
 
                               AppointmentModel? appointmentModel;
-                              if (snapshot.data!.docs.length != 0) {
+                              if (snapshot.data!.docs.isNotEmpty) {
                                 print(
                                     'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                               }
-                              return snapshot.data!.docs.length == 0 &&
+                              return snapshot.data!.docs.isEmpty &&
                                       snapshot.data!.docs.isEmpty
                                   ? Center(
                                       child: CustomWidget.largeText(
@@ -262,7 +263,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                             width: width * 0.7,
                                             height: height * 0.15,
                                             decoration: BoxDecoration(
-                                              color: Color(0xff0EBE7F),
+                                              color: Apptheme.primary,
                                               borderRadius:
                                                   BorderRadius.circular(
                                                       width * 0.03),
@@ -292,7 +293,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                                       appointmentModel!
                                                           .createdtime,
                                                     )).toString(),
-                                                    style: TextStyle(
+                                                    style: const TextStyle(
                                                       color: Colors.white,
                                                     ),
                                                   ),
@@ -317,7 +318,6 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                       },
                                     );
                             }),
-                      
                       ),
                       Row(
                         children: [
@@ -342,7 +342,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                           ),
                           child: Icon(
                             Icons.location_on,
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             size: width * 0.06,
                           ),
                         ),
@@ -410,7 +410,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                   height: height * 0.07,
                   width: width * 0.9,
                   decoration: BoxDecoration(
-                    color: const Color(0xff0EBE7F),
+                    color: Apptheme.primary,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Center(

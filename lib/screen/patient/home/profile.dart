@@ -6,6 +6,7 @@ import 'package:doc_bookr/screen/patient/mydoctor.dart';
 import 'package:doc_bookr/screen/patient/patient_edit_profile_.dart';
 import 'package:doc_bookr/screen/patient/Rating.dart';
 
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -41,8 +42,17 @@ class _ProfileState extends State<Profile> {
                       alignment: Alignment.center,
                       child: CircleAvatar(
                         radius: width * 0.16,
-                        backgroundImage:
-                            NetworkImage(StaticData.patientmodel!.image),
+                        backgroundColor: Colors.grey.shade200,
+                        backgroundImage: StaticData.patientmodel?.image != null
+                            ? NetworkImage(StaticData.patientmodel!.image)
+                            : null,
+                        child: StaticData.patientmodel?.image == null
+                            ? Icon(Icons.person,
+                                size: width * 0.16, color: Colors.grey)
+                            : null,
+                        onBackgroundImageError: (exception, stackTrace) {
+                          // Handle error
+                        },
                       ),
                     ),
                     Padding(
@@ -51,7 +61,7 @@ class _ProfileState extends State<Profile> {
                       child: InkWell(
                         onTap: () {},
                         child: const CircleAvatar(
-                          backgroundColor: Color(0xff0EBE7F),
+                          backgroundColor: Apptheme.primary,
                           child: Icon(
                             Icons.photo_camera,
                             color: Colors.white,
@@ -86,7 +96,7 @@ class _ProfileState extends State<Profile> {
                       end: Alignment.bottomRight,
                       colors: [
                         Color(0xff0EBE4f),
-                        Color(0xff0EBE7F),
+                        Apptheme.primary,
                         // Color(0xffffffff),
                       ],
                     ),
@@ -154,7 +164,7 @@ class _ProfileState extends State<Profile> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => PatientEditProfile(),
+                            builder: (context) => const PatientEditProfile(),
                           ));
                     },
                     child: Icon(
@@ -175,13 +185,13 @@ class _ProfileState extends State<Profile> {
                 },
                 leading: Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.green[200],
+                  decoration: const BoxDecoration(
+                    color: Apptheme.primaryLight,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.person,
-                    color: Colors.green,
+                    color: Apptheme.primary,
                     size: width * 0.05,
                   ),
                 ),
@@ -258,11 +268,11 @@ class _ProfileState extends State<Profile> {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => HomeScreen(),
+                        builder: (context) => const HomeScreen(),
                       ));
                 },
                 leading: Container(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: Colors.red[200],
                     shape: BoxShape.circle,
@@ -285,7 +295,7 @@ class _ProfileState extends State<Profile> {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => HomeScreen(),
+                          builder: (context) => const HomeScreen(),
                         ));
                   },
                   child: Icon(
@@ -456,6 +466,10 @@ class _ProfileState extends State<Profile> {
                   Icons.arrow_forward_ios_rounded,
                   size: width * 0.05,
                 ),
+              ),
+
+              SizedBox(
+                height: height * 0.2,
               ),
             ],
           ),

@@ -97,11 +97,11 @@ class _RatingScreenState extends State<RatingScreen> {
                     }
 
                     AppointmentModel? model;
-                    if (snapshot.data!.docs.length != 0) {
+                    if (snapshot.data!.docs.isNotEmpty) {
                       print(
                           'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                     }
-                    return snapshot.data!.docs.length == 0 &&
+                    return snapshot.data!.docs.isEmpty &&
                             snapshot.data!.docs.isEmpty
                         ? Center(
                             child: CustomWidget.largeText('Data not found !'),
@@ -162,9 +162,10 @@ class _RatingScreenState extends State<RatingScreen> {
                                               itemCount: 5,
                                               itemSize: 30,
                                               unratedColor: Colors.grey,
-                                              itemBuilder: (context, _) => Icon(
+                                              itemBuilder: (context, _) =>
+                                                  const Icon(
                                                 Icons.star,
-                                                color: Color(0xff0EBE7F),
+                                                color: Apptheme.primary,
                                               ),
                                               onRatingUpdate: (double value) {},
                                             ),
@@ -214,7 +215,7 @@ class _RatingScreenState extends State<RatingScreen> {
                                                   width: width * 0.01,
                                                 ),
                                                 Text(
-                                                  "${model!.time}",
+                                                  model!.time,
                                                   style: TextStyle(
                                                       color: Colors.black54,
                                                       fontSize: width * 0.02),
@@ -228,7 +229,8 @@ class _RatingScreenState extends State<RatingScreen> {
                                                       const EdgeInsets.all(5),
                                                   decoration:
                                                       const BoxDecoration(
-                                                          color: Colors.green,
+                                                          color:
+                                                              Apptheme.primary,
                                                           shape:
                                                               BoxShape.circle),
                                                 ),
@@ -321,7 +323,7 @@ class _RatingScreenState extends State<RatingScreen> {
                                                                             context);
                                                                       },
                                                                       child:
-                                                                          Text(
+                                                                          const Text(
                                                                         "Yes",
                                                                         style: TextStyle(
                                                                             color:
@@ -374,11 +376,11 @@ class _RatingScreenState extends State<RatingScreen> {
                                                                             unratedColor: Colors.grey,
                                                                             itemCount: 5,
                                                                             itemSize: 30,
-                                                                            itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
+                                                                            itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
                                                                             updateOnDrag: true,
                                                                             itemBuilder: (context, index) => const Icon(
                                                                                   Icons.star,
-                                                                                  color: Color(0xff0EBE7F),
+                                                                                  color: Apptheme.primary,
                                                                                 ),
                                                                             onRatingUpdate: (ratingvalue) {
                                                                               set(() {
@@ -413,7 +415,7 @@ class _RatingScreenState extends State<RatingScreen> {
                                                 height: height * 0.066,
                                                 width: width * 0.35,
                                                 decoration: BoxDecoration(
-                                                  color: Color(0xff0EBE7F),
+                                                  color: Apptheme.primary,
                                                   borderRadius:
                                                       BorderRadius.circular(
                                                           width * 0.02),
@@ -440,8 +442,6 @@ class _RatingScreenState extends State<RatingScreen> {
                             });
                   },
                 ),
-              
-              
               ),
             ],
           ),

@@ -21,6 +21,7 @@ class _MYPATIENTState extends State<MYPATIENT> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
@@ -117,7 +118,7 @@ class _MYPATIENTState extends State<MYPATIENT> {
                 ),
                 obj.qury == ""
                     ? Expanded(
-                        child: obj.list.length == 0
+                        child: obj.list.isEmpty
                             ? SizedBox(
                                 height: height * 0.4,
                                 child: Center(
@@ -130,7 +131,7 @@ class _MYPATIENTState extends State<MYPATIENT> {
                                   return ListView.builder(
                                     itemCount: obj.list.length,
                                     shrinkWrap: true,
-                                    physics: NeverScrollableScrollPhysics(),
+                                    physics: const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, index) {
                                       return Container(
                                         height: height * 0.1,
@@ -181,7 +182,7 @@ class _MYPATIENTState extends State<MYPATIENT> {
                                 }),
                       )
                     : Expanded(
-                        child: obj.fuilterlist.length == 0
+                        child: obj.fuilterlist.isEmpty
                             ? SizedBox(
                                 height: height * 0.4,
                                 child: Center(

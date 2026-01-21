@@ -13,8 +13,8 @@ import 'package:get/get.dart';
 
 class DoctorMessagesScreen extends StatefulWidget {
   const DoctorMessagesScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<DoctorMessagesScreen> createState() => _DoctorMessagesScreenState();
@@ -83,7 +83,7 @@ class _DoctorMessagesScreenState extends State<DoctorMessagesScreen> {
             SizedBox(
               height: height * 0.03,
             ),
-            obj.patientList.length == 0
+            obj.patientList.isEmpty
                 ? SizedBox(
                     height: height * 0.8,
                     child: Center(
@@ -116,7 +116,7 @@ class _DoctorMessagesScreenState extends State<DoctorMessagesScreen> {
                               return Text('Error: /${snapshot.error}');
                             }
                             Message? message;
-                            if (snapshot.data!.docs.length != 0) {
+                            if (snapshot.data!.docs.isNotEmpty) {
                               message = Message.fromJson(
                                   snapshot.data!.docs[0].data());
                             }
@@ -129,11 +129,11 @@ class _DoctorMessagesScreenState extends State<DoctorMessagesScreen> {
                                     StaticData.doctorModel!.id)
                                 .toList();
 
-                            if (snapshot.data!.docs.length != 0) {
+                            if (snapshot.data!.docs.isNotEmpty) {
                               print(
                                   'snapshot.data!.docs.length/${snapshot.data!.docs.length}');
                             }
-                            return snapshot.data!.docs.length == 0 &&
+                            return snapshot.data!.docs.isEmpty &&
                                     snapshot.data!.docs.isEmpty &&
                                     message == null
                                 ? Padding(
@@ -271,7 +271,7 @@ class _DoctorMessagesScreenState extends State<DoctorMessagesScreen> {
                                               ),
                                             ),
                                           ),
-                                          if (unread.length != 0)
+                                          if (unread.isNotEmpty)
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                   right: 35),

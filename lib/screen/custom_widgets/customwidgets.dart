@@ -1,9 +1,10 @@
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:flutter/material.dart';
 
 class CustomWidget {
   // static Color primary = const Color(0xff11463C);
   // static Color secondry = const Color(0xffFAC783);
-  static Color primary = Color(0xff0EBE7F);
+  static Color primary = Apptheme.primary;
   static Color secondry = const Color(0xff11463C);
   static Widget largeText(
     String? text, {
@@ -26,7 +27,7 @@ class CustomWidget {
       style: TextStyle(
         fontFamily: fontFamily,
         fontSize: fontSize,
-        color: textColor ?? Color(0xff0EBE7F),
+        color: textColor ?? Apptheme.primary,
         height: height,
         letterSpacing: latterSpacing,
         decoration:
@@ -49,7 +50,7 @@ class CustomWidget {
     var isLongText = false,
     bool lineThrough = false,
   }) {
-    return Container(
+    return SizedBox(
       height: height,
       width: width,
       child: Text(
@@ -60,7 +61,7 @@ class CustomWidget {
         style: TextStyle(
           fontFamily: fontFamily,
           fontSize: fontSize,
-          color: textColor ?? Color(0xff0EBE7F),
+          color: textColor ?? Apptheme.primary,
           height: 1.5,
           letterSpacing: latterSpacing,
           decoration:
@@ -90,7 +91,7 @@ class CustomWidget {
       style: TextStyle(
         fontFamily: fontFamily,
         fontSize: fontSize,
-        color: textColor ?? Color(0xff0EBE7F),
+        color: textColor ?? Apptheme.primary,
         height: 1.5,
         letterSpacing: latterSpacing,
         decoration:

@@ -1,4 +1,5 @@
 import 'package:doc_bookr/controller/Admin/Admin_home_Controller.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -47,7 +48,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                         height: height * 0.25,
                         width: width,
                         decoration: BoxDecoration(
-                            color: const Color(0xff0EBE7F),
+                            color: Apptheme.primary,
                             borderRadius: BorderRadius.only(
                                 bottomLeft: Radius.circular(width * 0.05),
                                 bottomRight: Radius.circular(width * 0.05))),
@@ -56,9 +57,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                           children: [
                             ListTile(
                               title: Text(
-                                "${StaticData.adminModel!.name}",
+                                StaticData.adminModel!.name,
                                 style: TextStyle(
-                                    color: Colors.white,
+                                    color: Apptheme.primary,
                                     fontSize: width * 0.04,
                                     fontWeight: FontWeight.bold),
                               ),
@@ -67,7 +68,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                                   width: width * 0.15,
                                   child: CircleAvatar(
                                     backgroundImage: NetworkImage(
-                                        "${StaticData.adminModel!.image}"),
+                                        StaticData.adminModel!.image),
                                   )),
                             ),
                           ],

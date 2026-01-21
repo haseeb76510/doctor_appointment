@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "687326086004",
-    "project_id": "time-to-thrive",
-    "storage_bucket": "time-to-thrive.appspot.com"
+    "project_number": "586292610228",
+    "project_id": "docapp-d48a7",
+    "storage_bucket": "docapp-d48a7.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:687326086004:android:aced9630c45210c1a9a221",
+        "mobilesdk_app_id": "1:586292610228:android:9dfb1df21dc256ad3d03e1",
         "android_client_info": {
           "package_name": "com.example.doc_bookr"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDPMaq-V-e4CIgmwGmpohM-gIYhzGztfb0"
+          "current_key": "AIzaSyAhTnWgK8qb76slYqu82UulTM6Ivzl_SEA"
         }
       ],
       "services": {

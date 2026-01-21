@@ -2,6 +2,7 @@ import 'package:doc_bookr/screen/Admin/Admin_Edit_profile.dart';
 import 'package:doc_bookr/screen/Admin/Admin_Total_doctor.dart';
 import 'package:doc_bookr/screen/Admin/Admin_total_patient.dart';
 import 'package:doc_bookr/screen/Admin/admin_home.dart';
+import 'package:doc_bookr/screen/AppTheme/AppTheme.dart';
 
 import 'package:doc_bookr/screen/static_data/staticdata.dart';
 import 'package:flutter/cupertino.dart';
@@ -48,7 +49,7 @@ class _AdminProfileState extends State<AdminProfile> {
                       child: InkWell(
                         onTap: () {},
                         child: const CircleAvatar(
-                          backgroundColor: Color(0xff0EBE7F),
+                          backgroundColor: Apptheme.primary,
                           child: Icon(
                             Icons.photo_camera,
                             color: Colors.white,
@@ -79,7 +80,7 @@ class _AdminProfileState extends State<AdminProfile> {
                       end: Alignment.bottomRight,
                       colors: [
                         Color(0xff0EBE4f),
-                        Color(0xff0EBE7F),
+                        Apptheme.primary,
                         Color(0xffffffff),
                       ],
                     ),
@@ -191,13 +192,13 @@ class _AdminProfileState extends State<AdminProfile> {
                 },
                 leading: Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.green[200],
+                  decoration: const BoxDecoration(
+                    color: Apptheme.primaryLight,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.person,
-                    color: Colors.green,
+                    color: Apptheme.primary,
                     size: width * 0.05,
                   ),
                 ),
